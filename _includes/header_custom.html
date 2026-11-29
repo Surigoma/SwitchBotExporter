@@ -1,0 +1,31 @@
+{% if site.lang == 'en' %}
+  {% assign alternate_lang = 'ja' %}
+  {% assign alternate_name = '日本語' %}
+  {% assign alternate_baseurl = site.japanese_baseurl %}
+{% else %}
+  {% assign alternate_lang = 'en' %}
+  {% assign alternate_name = 'English' %}
+  {% assign alternate_baseurl = site.baseurl | append: '/en' %}
+{% endif %}
+<div class="site-preferences">
+  <a class="language-link" href="{{ alternate_baseurl }}{{ page.url }}" lang="{{ alternate_lang }}" hreflang="{{ alternate_lang }}">{{ alternate_name }}</a>
+  {% if site.lang == 'en' %}
+    <label class="theme-picker" hidden>
+      Theme
+      <select id="site-theme">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+  {% else %}
+    <label class="theme-picker" hidden>
+      配色
+      <select id="site-theme">
+        <option value="system">端末設定</option>
+        <option value="light">ライト</option>
+        <option value="dark">ダーク</option>
+      </select>
+    </label>
+  {% endif %}
+</div>

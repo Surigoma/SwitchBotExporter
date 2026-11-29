@@ -36,8 +36,8 @@ Linux 版のビルドと、GitHub での公開・再添付の手順です。ビ�
 
 ## ドキュメントサイトを公開する
 
-[Pages ワークフロー](https://github.com/Surigoma/SwitchBotExporter/blob/main/.github/workflows/pages.yml) が `README.md`、`SPEC.md`、`CHANGELOG.md`、`docs/` を Jekyll でビルドし、[ドキュメントサイト](https://surigoma.github.io/SwitchBotExporter/) に公開する。テーマは Just the Docs で、ナビゲーションの表示名と順序は [サイト設定](https://github.com/Surigoma/SwitchBotExporter/blob/main/_config.yml) の `defaults` にまとめる。Markdown 側に Front Matter は書かない。
+[Pages ワークフロー](https://github.com/Surigoma/SwitchBotExporter/blob/main/.github/workflows/pages.yml) は Jekyll と Just the Docs で [日本語版](https://surigoma.github.io/SwitchBotExporter/) と [英語版](https://surigoma.github.io/SwitchBotExporter/en/) をビルドする。テーマ・配色設定と `CHANGELOG.md` は両言語で共有する。
 
-- Pull Request では対象ファイルの変更時にビルドだけを行い、`main` への push で公開する。手動実行でも公開できる。
-- 文書を追加したときは、`_config.yml` の `defaults` に表示名・親ページ・順序を追加する。追加しない場合も H1 を表示名としてサイトに含まれる。
+- Pull Request では対象ファイルの変更時に両言語をビルドし、`main` への push または手動実行で公開する。
+- 言語切り替えが対応ページに移動できるように、英訳は `en/` 配下の同じ相対パスに置く。ナビゲーションの表示名・親ページ・順序は `_config.yml` と `en/_config.yml` の `defaults` に設定する。Markdown に Front Matter は不要。
 - 初回だけ、リポジトリの **Settings → Pages → Build and deployment → Source** を **GitHub Actions** にする。
