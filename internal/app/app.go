@@ -52,17 +52,8 @@ func (a App) Serve(ctx context.Context, listener net.Listener, settings Settings
 	}()
 	expireDone := make(chan struct{})
 	go func() {
-		ticker := time.NewTicker(time.Second)
-		defer ticker.Stop()
-		defer close(expireDone)
-		for {
-			select {
-			case <-ctx.Done():
-				return
-			case now := <-ticker.C:
-				store.Expire(now)
-			}
-		}
+		expireLoop(ctx, store)
+		close(expireDone)
 	}()
 
 	var serveErr error
@@ -120,6 +111,20 @@ func (a App) runScans(ctx context.Context, settings Settings, store *device.Stor
 		if next.Before(earliest) {
 			late := earliest.Sub(next)
 			next = earliest.Add((settings.Interval - late%settings.Interval) % settings.Interval)
+		}
+	}
+}
+
+// expireLoop drops stale pending manufacturer data every second.
+func expireLoop(ctx context.Context, store *device.Store) {
+	ticker := time.NewTicker(time.Second)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case now := <-ticker.C:
+			store.Expire(now)
 		}
 	}
 }

@@ -72,8 +72,8 @@ var definitions = map[protocol.DeviceType]Definition{
 	'y': {Name: "SwitchBot Keypad touch", service: decoder{3, protocol.BatteryReading}, Prefix: "switchbot_keypad_touch"},
 	'C': {Name: "SwitchBot Curtain [Add Mode]"},
 	'c': {Name: "SwitchBot Curtain", service: decoder{5, curtain.DecodeService}, Prefix: "switchbot_curtain", Publish: publishModel(curtain.Publish)},
-	'[': {Name: "SwitchBot Curtain 3 [Const Adv]", service: decoder{5, curtain3.DecodeService}, Prefix: "switchbot_curtain3", Publish: publishModel(curtain3.Publish)},
-	'{': {Name: "SwitchBot Curtain 3 [Pair]", service: decoder{5, curtain3.DecodeService}, Prefix: "switchbot_curtain3", Publish: publishModel(curtain3.Publish)},
+	'[': {Name: "SwitchBot Curtain 3 [Const Adv]", service: decoder{5, curtain3.DecodeService}, Prefix: "switchbot_curtain3", Publish: publishModel(curtain3.Publish), family: "["},
+	'{': {Name: "SwitchBot Curtain 3 [Pair]", service: decoder{5, curtain3.DecodeService}, Prefix: "switchbot_curtain3", Publish: publishModel(curtain3.Publish), family: "["},
 	'q': {Name: "SwitchBot Ceiling light", manufacturer: decoder{11, ceilinglight.DecodeManufacturer}, Prefix: "switchbot_ceiling_light", Publish: publishModel(ceilinglight.Publish)},
 	's': {Name: "SwitchBot Motion Sensor", service: decoder{6, motionsensor.DecodeService}, Prefix: "switchbot_motion_sensor", Publish: publishModel(motionsensor.Publish)},
 	'v': {Name: "SwitchBot Hub 2", manufacturer: decoder{16, hub2.DecodeManufacturer}, Prefix: "switchbot_hub_2", Publish: publishModel(hub2.Publish)},
@@ -170,7 +170,7 @@ func Lookup(kind protocol.DeviceType) (Definition, bool) {
 }
 
 func SameModel(a, b protocol.DeviceType) bool {
-	if a == b || a == '[' && b == '{' || a == '{' && b == '[' {
+	if a == b {
 		return true
 	}
 	x, y := definitions[a], definitions[b]

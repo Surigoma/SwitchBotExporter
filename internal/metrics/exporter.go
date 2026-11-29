@@ -106,9 +106,14 @@ func (e *Exporter) Publish(states map[string]device.State, names map[string]stri
 			model.Publish(projection{model.Prefix, labels, e.devices.samples}, reading.Data)
 		}
 	}
-	values := make([]prometheus.Metric, 0, len(e.devices.samples))
+	e.devices.publish()
+}
+
+// publish replaces the metrics served to scrapes with the current samples.
+func (c *collector) publish() {
+	values := make([]prometheus.Metric, 0, len(c.samples))
 	descs := make(map[string]*prometheus.Desc)
-	for labels, value := range e.devices.samples {
+	for labels, value := range c.samples {
 		names := []string{"mac", "name"}
 		valuesForLabels := []string{labels.mac, labels.name}
 		if labels.key != "" {
@@ -126,5 +131,5 @@ func (e *Exporter) Publish(states map[string]device.State, names map[string]stri
 		}
 		values = append(values, prometheus.MustNewConstMetric(desc, prometheus.GaugeValue, value, valuesForLabels...))
 	}
-	e.devices.published.Store(&values)
+	c.published.Store(&values)
 }

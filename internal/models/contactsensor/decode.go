@@ -31,22 +31,28 @@ type ContactSensor struct {
 
 func DecodeService(p []byte) protocol.Reading {
 	reading := protocol.BatteryReading(p)
-	hal := [...]string{"door close", "door open", "timeout not close", "undefined"}
-	pirTime := protocol.ExtendedTime(p[4:6], protocol.Bit(p[3], 7))
-	halTime := protocol.ExtendedTime(p[6:8], protocol.Bit(p[3], 6))
-	if pirTime == 0x1ffff {
-		pirTime = -1
-	}
-	if halTime == 0x1ffff {
-		halTime = -1
-	}
+	pirTime := triggerTime(p[4:6], protocol.Bit(p[3], 7))
+	halTime := triggerTime(p[6:8], protocol.Bit(p[3], 6))
 	reading.Data = ContactSensor{
 		Encryption:    protocol.Choice(protocol.Bit(p[0], 7), "No encryption", "With encryption, encryption method 1"),
 		ScopeTested:   protocol.Choice(protocol.Bit(p[1], 7), "Not tested", "Tested"),
-		State:         ContactState{protocol.Motion(protocol.Bit(p[1], 7)), hal[(p[3]>>1)&3]},
+		State:         ContactState{protocol.Motion(protocol.Bit(p[1], 7)), HALStates()[(p[3]>>1)&3]},
 		LatestTrigger: ContactTrigger{pirTime, halTime},
 		LightLevel:    protocol.Choice(protocol.Bit(p[3], 0), "dark", "light"),
 		Activity:      ContactCounter{p[8] >> 6, (p[8] >> 3) & 3, p[8] & 7},
 	}
 	return reading
+}
+
+// HALStates lists the door states by their 2-bit value.
+func HALStates() []string {
+	return []string{"door close", "door open", "timeout not close", "undefined"}
+}
+
+// triggerTime reports -1 for the all-ones value, which marks no trigger.
+func triggerTime(payload []byte, high bool) int32 {
+	if value := protocol.ExtendedTime(payload, high); value != 0x1ffff {
+		return value
+	}
+	return -1
 }
