@@ -31,8 +31,24 @@ func Choice(flag bool, zero, one string) string {
 	return zero
 }
 
+// MotionStates lists the PIR states in bit order.
+func MotionStates() []string {
+	return []string{"No one moves", "Someone is moving"}
+}
+
 func Motion(flag bool) string {
-	return Choice(flag, "No one moves", "Someone is moving")
+	states := MotionStates()
+	return Choice(flag, states[0], states[1])
+}
+
+// MovementStates lists the motor states in bit order.
+func MovementStates() []string {
+	return []string{"stationary", "movement"}
+}
+
+func Movement(flag bool) string {
+	states := MovementStates()
+	return Choice(flag, states[0], states[1])
 }
 
 func Groups(value uint8) []string {

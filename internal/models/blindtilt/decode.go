@@ -16,7 +16,7 @@ func DecodeManufacturer(p []byte) protocol.Reading {
 	return protocol.Reading{Data: BlindTilt{
 		Sequence:   p[6],
 		Calibrated: protocol.Bit(p[7], 0),
-		Movement:   protocol.Choice(protocol.Bit(p[8], 7), "stationary", "movement"),
+		Movement:   protocol.Movement(protocol.Bit(p[8], 7)),
 		Tilt:       p[8] & 0x7f,
 		LightLevel: p[9] >> 4,
 	}}

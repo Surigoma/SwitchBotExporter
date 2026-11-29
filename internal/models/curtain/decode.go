@@ -26,7 +26,7 @@ func DecodeService(p []byte) protocol.Reading {
 func DecodePosition(p []byte) PositionData {
 	return PositionData{
 		Calibration: protocol.Choice(protocol.Bit(p[1], 6), "not calibrated", "calibrated"),
-		Movement:    protocol.Choice(protocol.Bit(p[3], 7), "stationary", "movement"),
+		Movement:    protocol.Movement(protocol.Bit(p[3], 7)),
 		Position:    p[3] & 0x7f,
 		LightLevel:  p[4] >> 4,
 		DeviceChain: p[4] & 0x0f,
