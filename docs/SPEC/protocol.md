@@ -1,6 +1,6 @@
 # Decoder と Device Store
 
-機種 ID、ペイロードの読み取り規則、MAC ごとの状態保持を定める。Python 版と比較できる入力・期待値は [合成フィクスチャ](../../testdata/advertisements/README.md) に収録する。
+機種 ID、ペイロードの読み取り規則、MAC ごとの状態保持を定める。Python 版と比較できる入力・期待値は [合成フィクスチャ](https://github.com/Surigoma/SwitchBotExporter/blob/main/testdata/advertisements/README.md) に収録する。
 
 ## 種別表と入力長
 

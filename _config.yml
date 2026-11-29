@@ -1,0 +1,116 @@
+# GitHub Pages site for the repository's Markdown documents.
+# Built by .github/workflows/pages.yml. Navigation titles and order live in
+# `defaults` below so the Markdown files stay free of front matter.
+title: SwitchBot Exporter
+description: SwitchBot の BLE 広告を Prometheus に公開する Linux 向け Exporter
+lang: ja
+url: https://surigoma.github.io
+baseurl: /SwitchBotExporter
+
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+plugins:
+  - jekyll-remote-theme
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-titles-from-headings
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+relative_links:
+  enabled: true
+  collections: false
+optional_front_matter:
+  remove_originals: true
+readme_index:
+  enabled: true
+  remove_originals: true
+titles_from_headings:
+  enabled: true
+  strip_title: false
+
+search_enabled: true
+search:
+  heading_level: 3
+  previews: 2
+  button: true
+heading_anchors: true
+back_to_top: true
+back_to_top_text: ページの先頭へ
+aux_links:
+  GitHub: https://github.com/Surigoma/SwitchBotExporter
+  Releases: https://github.com/Surigoma/SwitchBotExporter/releases
+aux_links_new_tab: true
+gh_edit_link: true
+gh_edit_link_text: GitHub で編集する
+gh_edit_repository: https://github.com/Surigoma/SwitchBotExporter
+gh_edit_branch: main
+gh_edit_view_mode: edit
+footer_content: "Copyright Surigoma. <a href=\"https://github.com/Surigoma/SwitchBotExporter/blob/main/LICENSE\">LICENSE</a> に基づき配布しています。"
+
+exclude:
+  - .claude/
+  - .github/
+  - cmd/
+  - dist/
+  - internal/
+  - scripts/
+  - systemd/
+  - testdata/
+  - go.mod
+  - go.sum
+  - LICENSE
+  - Taskfile.yml
+  - release-please-config.json
+  - .release-please-manifest.json
+
+defaults:
+  - scope: {path: ""}
+    values: {layout: default}
+  - scope: {path: README.md}
+    values: {title: ホーム, nav_order: 1}
+  - scope: {path: docs/README.md}
+    values: {title: ドキュメント一覧, nav_order: 2}
+
+  - scope: {path: docs/guides/README.md}
+    values: {title: 手順, nav_order: 3, has_children: true, has_toc: false}
+  - scope: {path: docs/guides/operations.md}
+    values: {title: Linux 運用ガイド, parent: 手順, nav_order: 1}
+  - scope: {path: docs/guides/development.md}
+    values: {title: 開発ガイド, parent: 手順, nav_order: 2}
+  - scope: {path: docs/guides/ble-poc.md}
+    values: {title: BLE PoC の検証手順, parent: 手順, nav_order: 3}
+  - scope: {path: docs/guides/release.md}
+    values: {title: ビルドとリリース, parent: 手順, nav_order: 4}
+
+  - scope: {path: SPEC.md}
+    values: {title: 仕様, nav_order: 4, has_children: true, has_toc: false}
+  - scope: {path: docs/SPEC/README.md}
+    values: {title: 詳細仕様と実装構成, parent: 仕様, nav_order: 1}
+  - scope: {path: docs/SPEC/cli.md}
+    values: {title: CLI と設定, parent: 仕様, nav_order: 2}
+  - scope: {path: docs/SPEC/ble.md}
+    values: {title: BLE 受信とスキャン制御, parent: 仕様, nav_order: 3}
+  - scope: {path: docs/SPEC/protocol.md}
+    values: {title: Decoder と Device Store, parent: 仕様, nav_order: 4}
+  - scope: {path: docs/SPEC/metrics.md}
+    values: {title: Prometheus 出力, parent: 仕様, nav_order: 5}
+  - scope: {path: docs/SPEC/validation.md}
+    values: {title: 検証・受入条件, parent: 仕様, nav_order: 6}
+
+  - scope: {path: docs/records/README.md}
+    values: {title: 検証記録, nav_order: 5, has_children: true, has_toc: false}
+  - scope: {path: docs/records/ble-poc.md}
+    values: {title: BLE PoC の結果, parent: 検証記録, nav_order: 1}
+  - scope: {path: docs/records/verification.md}
+    values: {title: 互換性と本番切替, parent: 検証記録, nav_order: 2}
+  - scope: {path: docs/records/stream.md}
+    values: {title: 常駐受信方式の比較, parent: 検証記録, nav_order: 3}
+
+  - scope: {path: CHANGELOG.md}
+    values: {title: 変更履歴, nav_order: 6}

@@ -1,6 +1,6 @@
 # 詳細仕様と実装構成
 
-Go 版の機能要件は [上位仕様](../../SPEC.md) にまとめる。詳細仕様の互換性は移植元の Python 実装に基づく。互換テストの入力と期待値は [合成フィクスチャ](../../testdata/advertisements/README.md) に収録する。
+Go 版の機能要件は [上位仕様](../../SPEC.md) にまとめる。詳細仕様の互換性は移植元の Python 実装に基づく。互換テストの入力と期待値は [合成フィクスチャ](https://github.com/Surigoma/SwitchBotExporter/blob/main/testdata/advertisements/README.md) に収録する。
 
 | 文書 | 確認できること |
 | --- | --- |
