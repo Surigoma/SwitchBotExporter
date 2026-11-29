@@ -1,0 +1,7 @@
+{% assign source_path = page.path %}
+{% if site.gh_edit_source and page.path != 'CHANGELOG.md' %}
+  {% assign source_path = site.gh_edit_source | append: '/' | append: page.path %}
+{% endif %}
+<p class="text-small">
+  <a href="{{ site.gh_edit_repository }}/edit/{{ site.gh_edit_branch }}/{{ source_path }}" id="edit-this-page">{{ site.gh_edit_link_text }}</a>
+</p>

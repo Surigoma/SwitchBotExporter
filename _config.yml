@@ -46,18 +46,16 @@ aux_links:
   GitHub: https://github.com/Surigoma/SwitchBotExporter
   Releases: https://github.com/Surigoma/SwitchBotExporter/releases
 aux_links_new_tab: true
-gh_edit_link: true
 gh_edit_link_text: GitHub で編集する
 gh_edit_repository: https://github.com/Surigoma/SwitchBotExporter
 gh_edit_branch: main
-gh_edit_view_mode: edit
-footer_content: "Copyright Surigoma. <a href=\"https://github.com/Surigoma/SwitchBotExporter/blob/main/LICENSE\">LICENSE</a> に基づき配布しています。"
 
 exclude:
   - .claude/
   - .github/
   - cmd/
   - dist/
+  - en/
   - internal/
   - scripts/
   - systemd/

@@ -1,0 +1,9 @@
+{% if site.lang == 'en' %}
+  {% assign alternate_lang = 'ja' %}
+  {% assign alternate_baseurl = site.japanese_baseurl %}
+{% else %}
+  {% assign alternate_lang = 'en' %}
+  {% assign alternate_baseurl = site.baseurl | append: '/en' %}
+{% endif %}
+<link rel="alternate" hreflang="{{ alternate_lang }}" href="{{ site.url }}{{ alternate_baseurl }}{{ page.url }}">
+<script src="{{ '/assets/js/site-preferences.js' | relative_url }}"></script>

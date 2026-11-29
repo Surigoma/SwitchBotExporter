@@ -8,6 +8,10 @@ on:
       - SPEC.md
       - CHANGELOG.md
       - docs/**
+      - en/**
+      - _includes/**
+      - _sass/**
+      - assets/**
       - _config.yml
       - .github/workflows/pages.yml
   # Build only, so broken site configuration shows up before merge.
@@ -17,6 +21,10 @@ on:
       - SPEC.md
       - CHANGELOG.md
       - docs/**
+      - en/**
+      - _includes/**
+      - _sass/**
+      - assets/**
       - _config.yml
       - .github/workflows/pages.yml
   workflow_dispatch:
@@ -39,11 +47,29 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Build with Jekyll
+      - name: Build Japanese documentation
         uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
         with:
           source: ./
           destination: ./_site
+
+      - name: Prepare the English source
+        run: |
+          cp -R en .pages-en
+          cp -R _includes _sass assets CHANGELOG.md .pages-en/
+          ruby -ryaml -e '
+            shared = YAML.load_file("_config.yml")
+            english = YAML.load_file("en/_config.yml")
+            baseurl = shared.fetch("baseurl")
+            config = shared.merge(english, "baseurl" => "#{baseurl}/en", "japanese_baseurl" => baseurl)
+            File.write(".pages-en/_config.yml", YAML.dump(config))
+          '
+
+      - name: Build English documentation
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        with:
+          source: ./.pages-en
+          destination: ./_site/en
 
       - name: Upload site
         if: github.event_name != 'pull_request'

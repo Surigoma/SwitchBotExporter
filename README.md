@@ -2,7 +2,7 @@
 
 SwitchBot の BLE Advertisement を BlueZ 経由で受信し、Prometheus の `/metrics` に公開する Linux 向け Exporter です。実行環境には Bluetooth アダプター、BlueZ、system D-Bus が必要です。SwitchBot Cloud API や Hub を経由せずに受信できます。
 
-ドキュメントは [ドキュメントサイト](https://surigoma.github.io/SwitchBotExporter/) でも閲覧できます。
+ドキュメントは [ドキュメントサイト](https://surigoma.github.io/SwitchBotExporter/) でも閲覧できます。[English](https://surigoma.github.io/SwitchBotExporter/en/)
 
 ## 使い始める
 

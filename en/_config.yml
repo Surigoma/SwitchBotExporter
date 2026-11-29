@@ -1,0 +1,52 @@
+# Overrides for the English build. Shared settings come from the root _config.yml.
+lang: en
+description: A Linux exporter that exposes SwitchBot BLE advertisements to Prometheus
+back_to_top_text: Back to top
+gh_edit_link_text: Edit on GitHub
+gh_edit_source: en
+
+defaults:
+  - scope: {path: ""}
+    values: {layout: default}
+  - scope: {path: README.md}
+    values: {title: Home, nav_order: 1}
+  - scope: {path: docs/README.md}
+    values: {title: Documentation, nav_order: 2}
+
+  - scope: {path: docs/guides/README.md}
+    values: {title: Guides, nav_order: 3, has_children: true, has_toc: false}
+  - scope: {path: docs/guides/operations.md}
+    values: {title: Linux operations, parent: Guides, nav_order: 1}
+  - scope: {path: docs/guides/development.md}
+    values: {title: Development, parent: Guides, nav_order: 2}
+  - scope: {path: docs/guides/ble-poc.md}
+    values: {title: Testing the BLE PoC, parent: Guides, nav_order: 3}
+  - scope: {path: docs/guides/release.md}
+    values: {title: Builds and releases, parent: Guides, nav_order: 4}
+
+  - scope: {path: SPEC.md}
+    values: {title: Specification, nav_order: 4, has_children: true, has_toc: false}
+  - scope: {path: docs/SPEC/README.md}
+    values: {title: Detailed specification and architecture, parent: Specification, nav_order: 1}
+  - scope: {path: docs/SPEC/cli.md}
+    values: {title: CLI and configuration, parent: Specification, nav_order: 2}
+  - scope: {path: docs/SPEC/ble.md}
+    values: {title: BLE reception and scan control, parent: Specification, nav_order: 3}
+  - scope: {path: docs/SPEC/protocol.md}
+    values: {title: Decoder and Device Store, parent: Specification, nav_order: 4}
+  - scope: {path: docs/SPEC/metrics.md}
+    values: {title: Prometheus output, parent: Specification, nav_order: 5}
+  - scope: {path: docs/SPEC/validation.md}
+    values: {title: Validation and acceptance, parent: Specification, nav_order: 6}
+
+  - scope: {path: docs/records/README.md}
+    values: {title: Verification records, nav_order: 5, has_children: true, has_toc: false}
+  - scope: {path: docs/records/ble-poc.md}
+    values: {title: BLE PoC results, parent: Verification records, nav_order: 1}
+  - scope: {path: docs/records/verification.md}
+    values: {title: Compatibility and production cutover, parent: Verification records, nav_order: 2}
+  - scope: {path: docs/records/stream.md}
+    values: {title: Continuous reception comparison, parent: Verification records, nav_order: 3}
+
+  - scope: {path: CHANGELOG.md}
+    values: {title: Changelog, nav_order: 6}
