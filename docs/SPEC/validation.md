@@ -13,7 +13,7 @@ Go 版の変更を検証するときは、該当する項目を以下から確�
 | スケジューラ・HTTP・CLI | スキャン失敗と成功への復帰、HTTP の維持、連続スキャンの重複なし、再試行間隔、正常終了、設定・JSON・終了コード |
 | 配布・実機 | ELF の CPU・ビット幅と静的リンク、Pi での `version`・`scan`・`/metrics`、systemd、Bluetooth 障害からの復旧、長時間稼働、既存 PromQL |
 
-配布可能な [合成フィクスチャ](../../testdata/advertisements/README.md) と実機採取ログを区別する。実機フィクスチャには機種・信号の種類・取得方法・期待値・匿名化の有無を記録する。実機の MAC や測定ログは共有前に匿名化する。スキャンと BlueZ の結合テストのコマンドは [BLE PoC の検証手順](../guides/ble-poc.md#ビルドとローカルの検証) を参照する。
+配布可能な [合成フィクスチャ](https://github.com/Surigoma/SwitchBotExporter/blob/main/testdata/advertisements/README.md) と実機採取ログを区別する。実機フィクスチャには機種・信号の種類・取得方法・期待値・匿名化の有無を記録する。実機の MAC や測定ログは共有前に匿名化する。スキャンと BlueZ の結合テストのコマンドは [BLE PoC の検証手順](../guides/ble-poc.md#ビルドとローカルの検証) を参照する。
 
 ## 初期リリースの受入条件
 

@@ -14,7 +14,7 @@
 
 ## systemd で稼働させる
 
-対象アーキテクチャの Linux バイナリと、リポジトリ内の systemd Unit を用意します。リポジトリのルートで、`binary` を手元のバイナリのパスに置き換えて実行してください。既存の Python 版が動いている場合は、先に切替手順に従ってください。[systemd Unit](../../systemd/switchbot-exporter.service) · [切替と切り戻し](#切替と切り戻し)
+対象アーキテクチャの Linux バイナリと、リポジトリ内の systemd Unit を用意します。リポジトリのルートで、`binary` を手元のバイナリのパスに置き換えて実行してください。既存の Python 版が動いている場合は、先に切替手順に従ってください。[systemd Unit](https://github.com/Surigoma/SwitchBotExporter/blob/main/systemd/switchbot-exporter.service) · [切替と切り戻し](#切替と切り戻し)
 
 ```sh
 binary=./dist/switchbot-exporter-linux-armv6
